@@ -1,0 +1,22 @@
+# Bakery Order Profit Optimizer (Christmas Cookie Box Profit Calculator)
+
+> A whole-batch baking profit calculator and quote/prep sheet generator built for cottage bakers, home bakeries, and holiday cookie box sellers.
+
+## Core Problem Solved
+Standard recipe cost calculators divide ingredient costs smoothly per cookie (linear costing). In real baking, you must bake **whole batches** (ceil(total_pieces / batch_yield)). When an order crosses a batch boundary—for example, moving from 8 Christmas cookie boxes to 9 boxes—ingredient cost jumps by an entire extra batch while leftover cookies are absorbed into the order cost. That "Batch Cliff" can cause a baker to earn **less total profit on 9 boxes ($21.00, 23.3% margin) than on 8 boxes ($30.00, 37.5% margin)**, whereas bumping the order to 11 boxes recovers **$39.00 profit (35.5% margin, +$18.00 more than 9 boxes)**.
+
+## Key Features
+- **Exact Integer-Cent Math**: Zero floating-point rounding drift.
+- **Whole-Batch Costing Engine**: Works for cookies, cupcakes, brownies, macarons, and custom assortment boxes with multiple flavors, independent batch yields, packaging per box, and fixed order overhead.
+- **Free Single-Quantity Calculator**: Instant exact cost, profit, margin, and Batch Cliff Alert for any single order quantity (no login required).
+- **Founding Customer Pro Unlock ($4.99 one-time, regularly $9.99)**:
+  1. Full Box-Count Step Profit & Batch-Cliff Table (highlights batch jumps, minimum profitable quantity, and best margin).
+  2. Printable Client Quote Sheet PDF.
+  3. Printable Kitchen Production Plan PDF (flavor-by-flavor batches to bake, total baked, and leftover count).
+
+## Pages
+- `/` — Interactive Bakery Order Profit Optimizer & Christmas Cookie Box Calculator
+- `/pricing` — Free vs Founding Customer ($4.99 one-time) comparison
+- `/terms` — Terms of Service
+- `/privacy` — Privacy Policy (100% browser-local calculation)
+- `/refund` — 14-Day Refund Policy
