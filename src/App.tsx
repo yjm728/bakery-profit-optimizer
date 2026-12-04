@@ -4,6 +4,7 @@ import {
   CheckCircle2,
   ChefHat,
   ExternalLink,
+  Eye,
   FileText,
   KeyRound,
   Lock,
@@ -12,7 +13,6 @@ import {
   Sparkles,
   Trash2,
   TrendingUp,
-  Unlock,
 } from 'lucide-react';
 import {
   FlavorSpec,
@@ -83,7 +83,7 @@ export function App() {
   const [verifyError, setVerifyError] = useState<string | null>(null);
   const [verifySuccessMsg, setVerifySuccessMsg] = useState<string | null>(null);
 
-  // Print sheet state (for Pro unlocked users)
+  // Print sheet state (for Pro active users)
   const [activePrintMode, setActivePrintMode] = useState<'quote' | 'kitchen'>('quote');
 
   useEffect(() => {
@@ -183,7 +183,7 @@ export function App() {
       const loaded = loadStoredLicense();
       setLicense(loaded);
       setLicenseInput('');
-      setVerifySuccessMsg('License verified! Full Batch Step Table & PDF Exports unlocked.');
+      setVerifySuccessMsg('License verified. Full step table and PDF printouts are now active.');
     } else {
       setVerifyError(res.error || 'Invalid license key.');
     }
@@ -203,7 +203,7 @@ export function App() {
   };
 
   const checkoutUrl = getActiveCheckoutUrl();
-  const isUnlocked = Boolean(license);
+  const isProActive = Boolean(license);
 
   // Teaser profit upside for free users without revealing the whole table
   const bestInWindow = rangeAnalysis.nextBetterAfterCurrent || rangeAnalysis.bestProfitRow;
@@ -213,29 +213,29 @@ export function App() {
       : 0;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFFDF9] text-[#2C1810]">
+    <div className="min-h-screen flex flex-col bg-[#FFFDF9] text-[#2C1810] overflow-x-hidden">
       {/* TOP NAVIGATION (hidden in print) */}
       <header className="no-print sticky top-0 z-30 border-b border-stone-200/80 bg-[#FFFDF9]/95 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3">
           <button
             type="button"
             onClick={() => navigate('/')}
-            className="flex items-center gap-2.5 text-left cursor-pointer"
+            className="flex items-center gap-2.5 text-left cursor-pointer min-w-0"
           >
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#9F2B2B] text-white shadow-sm">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#9F2B2B] text-white shadow-sm">
               <ChefHat className="h-5 w-5" />
             </div>
-            <div>
-              <div className="text-sm font-bold leading-tight text-stone-900">
+            <div className="min-w-0">
+              <div className="truncate text-sm font-bold leading-tight text-stone-900">
                 Bakery Order Profit Optimizer
               </div>
-              <div className="text-[11px] font-medium text-stone-500">
+              <div className="truncate text-[11px] font-medium text-stone-500">
                 Whole-Batch Costing · Cookies, Cupcakes &amp; Brownies
               </div>
             </div>
           </button>
 
-          <nav className="flex items-center gap-4 text-sm font-medium text-stone-600">
+          <nav className="flex shrink-0 items-center gap-3 sm:gap-4 text-sm font-medium text-stone-600">
             <button
               type="button"
               onClick={() => navigate('/')}
@@ -243,7 +243,7 @@ export function App() {
                 route === '/' ? 'font-semibold text-[#9F2B2B]' : ''
               }`}
             >
-              Optimizer
+              Calculator
             </button>
             <button
               type="button"
@@ -254,10 +254,10 @@ export function App() {
             >
               Pricing
             </button>
-            {isUnlocked ? (
+            {isProActive ? (
               <span className="hidden sm:inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-800">
-                <Unlock className="h-3.5 w-3.5" />
-                Pro Unlocked
+                <CheckCircle2 className="h-3.5 w-3.5" />
+                Full Version Active
               </span>
             ) : (
               <a
@@ -266,7 +266,7 @@ export function App() {
                 rel="noopener noreferrer"
                 className="hidden sm:inline-flex items-center gap-1.5 rounded-lg bg-[#9F2B2B] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#822121]"
               >
-                Unlock {PAYMENT_CONFIG.foundingPriceDisplay} once
+                Full version ({PAYMENT_CONFIG.foundingPriceDisplay})
               </a>
             )}
           </nav>
@@ -284,42 +284,43 @@ export function App() {
           route !== '/terms' &&
           route !== '/privacy' &&
           route !== '/refund' && (
-            <div className="mx-auto max-w-6xl px-4 py-8 sm:py-10">
+            <div className="mx-auto max-w-6xl px-4 py-6 sm:py-10">
               {/* HERO SECTION (hidden when printing) */}
-              <section className="no-print mb-8 rounded-3xl border border-stone-200/90 bg-gradient-to-br from-[#FFF8F1] via-white to-[#FDF3EE] p-6 sm:p-8 shadow-sm">
-                <div className="flex flex-wrap items-center justify-between gap-3">
+              <section className="no-print mb-8 rounded-3xl border border-stone-200/90 bg-gradient-to-br from-[#FFF8F1] via-white to-[#FDF3EE] p-5 sm:p-8 shadow-sm">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-[#9F2B2B]/10 px-3 py-1 text-xs font-semibold text-[#9F2B2B]">
                     <Sparkles className="h-3.5 w-3.5" />
-                    Christmas Cookie Box Profit Calculator · Holiday Edition
+                    Christmas Cookie Box Profit Calculator
                   </span>
                   <span className="text-xs font-medium text-stone-500">
-                    Works for Cookies, Cupcakes, Brownies &amp; Any Whole-Batch Order
+                    Works for cookies, cupcakes, brownies, or any whole-batch order
                   </span>
                 </div>
 
                 <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-stone-900 sm:text-4xl">
                   More orders, <span className="text-[#9F2B2B]">less profit?</span>
                 </h1>
-                <p className="mt-2.5 max-w-3xl text-base text-stone-600 leading-relaxed">
-                  Linear recipe calculators lie when you bake in whole batches. Crossing a batch
-                  boundary (like going from 8 to 9 Christmas cookie boxes) triggers a hidden{' '}
-                  <strong className="text-stone-900">Batch Cost Cliff</strong> that wipes out your
-                  margin. Catch the cliff in exact cents before you quote your client.
+                <p className="mt-3 max-w-3xl text-sm sm:text-base text-stone-600 leading-relaxed">
+                  When you bake in whole batches, adding one extra Christmas cookie box can force
+                  you back to the mixer for a whole new batch. Whether you&apos;re pricing mixed
+                  boxes, by the dozen, or holiday market batches, check what an order really costs
+                  before you quote it, and pick the box count that keeps extra batches from eating
+                  into your profit.
                 </p>
 
-                <div className="mt-5 flex flex-wrap items-center gap-3">
+                <div className="mt-5 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
                   <button
                     type="button"
                     onClick={loadSimulatedChristmasExample}
-                    className="inline-flex items-center gap-2 rounded-xl bg-stone-900 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-stone-800 cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-stone-900 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-stone-800 cursor-pointer"
                   >
-                    <Sparkles className="h-4 w-4 text-amber-300" />
-                    Load 9–12 Christmas Cookie Box Example (Simulated)
+                    <Sparkles className="h-4 w-4 text-amber-300 shrink-0" />
+                    Load 9 to 12 Christmas Box Example (Simulated)
                   </button>
                   <button
                     type="button"
                     onClick={resetBlankOrder}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm font-medium text-stone-700 hover:bg-stone-50 cursor-pointer"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm font-medium text-stone-700 hover:bg-stone-50 cursor-pointer"
                   >
                     Start Custom Bakery Order
                   </button>
@@ -328,9 +329,12 @@ export function App() {
                 {isSimulatedExample && (
                   <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50/80 px-4 py-3 text-xs leading-relaxed text-amber-950">
                     <span className="font-bold uppercase tracking-wide text-amber-900">
-                      Simulated Example Loaded:
+                      Simulated Example ($10/box, 35% margin goal):
                     </span>{' '}
-                    {SIMULATED_CHRISTMAS_EXAMPLE.assumptionsNote}
+                    8 boxes cost $50 and leave $30.00 in profit (37.5%). Adding just one more box
+                    pushes a flavor into a second batch, so 9 boxes cost $69 and drop your profit to
+                    $21.00 (23.3%). At 11 boxes, you&apos;re using cookies you already baked and
+                    make $39.00 (35.5%), which is $18.00 more than 9 boxes.
                   </div>
                 )}
               </section>
@@ -340,16 +344,18 @@ export function App() {
                 {/* LEFT COLUMN: ORDER INPUTS */}
                 <div className="space-y-6 lg:col-span-7">
                   {/* Order & Pricing Basics */}
-                  <div className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-6 shadow-sm">
+                  <div className="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm">
                     <h2 className="text-base font-bold text-stone-900">
-                      1. Order &amp; Pricing Assumptions
+                      1. Order &amp; Pricing Details
                     </h2>
-                    <p className="mt-0.5 text-xs text-stone-500">
-                      All math runs locally in exact integer cents. Unsold leftover batch costs are
-                      absorbed into this order.
+                    <p className="mt-1 text-xs leading-relaxed text-stone-500">
+                      How the math works: every flavor is counted in whole batches, based on the
+                      sellable pieces you actually get per batch. This order carries the full cost
+                      of every batch you bake, including any leftovers. Everything runs in your
+                      browser, and your recipes aren&apos;t uploaded anywhere.
                     </p>
 
-                    <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                       <div>
                         <label className="block text-xs font-semibold text-stone-700">
                           Bakery Name (for PDF Quote)
@@ -398,7 +404,7 @@ export function App() {
                       </div>
                     </div>
 
-                    <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4">
+                    <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
                       <div>
                         <label className="block text-xs font-semibold text-stone-700">
                           Price / Box ($)
@@ -411,12 +417,12 @@ export function App() {
                           onChange={(e) =>
                             updateConfig('pricePerBoxCents', parseDollarsToCents(e.target.value))
                           }
-                          className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 text-sm font-semibold focus:border-[#9F2B2B] focus:outline-none"
+                          className="mt-1 w-full rounded-lg border border-stone-300 px-2.5 py-2 text-sm font-semibold focus:border-[#9F2B2B] focus:outline-none"
                         />
                       </div>
                       <div>
                         <label className="block text-xs font-semibold text-stone-700">
-                          Target Margin (%)
+                          Margin Goal (%)
                         </label>
                         <input
                           type="number"
@@ -430,12 +436,12 @@ export function App() {
                               Math.max(0, Math.min(95, Number(e.target.value) || 0))
                             )
                           }
-                          className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 text-sm font-semibold focus:border-[#9F2B2B] focus:outline-none"
+                          className="mt-1 w-full rounded-lg border border-stone-300 px-2.5 py-2 text-sm font-semibold focus:border-[#9F2B2B] focus:outline-none"
                         />
                       </div>
                       <div>
                         <label className="block text-xs font-semibold text-stone-700">
-                          Packaging / Box ($)
+                          Box &amp; Ribbon ($)
                         </label>
                         <input
                           type="number"
@@ -448,12 +454,12 @@ export function App() {
                               parseDollarsToCents(e.target.value)
                             )
                           }
-                          className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 text-sm focus:border-[#9F2B2B] focus:outline-none"
+                          className="mt-1 w-full rounded-lg border border-stone-300 px-2.5 py-2 text-sm focus:border-[#9F2B2B] focus:outline-none"
                         />
                       </div>
                       <div>
                         <label className="block text-xs font-semibold text-stone-700">
-                          Fixed Overhead ($)
+                          Fixed Prep ($)
                         </label>
                         <input
                           type="number"
@@ -466,28 +472,28 @@ export function App() {
                               parseDollarsToCents(e.target.value)
                             )
                           }
-                          className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 text-sm focus:border-[#9F2B2B] focus:outline-none"
+                          className="mt-1 w-full rounded-lg border border-stone-300 px-2.5 py-2 text-sm focus:border-[#9F2B2B] focus:outline-none"
                         />
                       </div>
                     </div>
                   </div>
 
                   {/* Multi-Flavor Batch Specs */}
-                  <div className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-6 shadow-sm">
-                    <div className="flex items-center justify-between">
+                  <div className="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm">
+                    <div className="flex items-center justify-between gap-2">
                       <div>
                         <h2 className="text-base font-bold text-stone-900">
-                          2. Whole-Batch Recipe Specs
+                          2. Whole-Batch Recipe List
                         </h2>
                         <p className="mt-0.5 text-xs text-stone-500">
-                          Each flavor bakes in whole batches: Batches = ceil(Boxes × Pcs/Box ÷ Batch
+                          Each flavor bakes in whole batches: Batches = ceil(Boxes x Pcs/Box /
                           Yield).
                         </p>
                       </div>
                       <button
                         type="button"
                         onClick={addFlavor}
-                        className="inline-flex items-center gap-1 rounded-lg border border-stone-300 bg-stone-50 px-2.5 py-1.5 text-xs font-semibold text-stone-700 hover:bg-stone-100 cursor-pointer"
+                        className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-stone-300 bg-stone-50 px-2.5 py-1.5 text-xs font-semibold text-stone-700 hover:bg-stone-100 cursor-pointer"
                       >
                         <Plus className="h-3.5 w-3.5" />
                         Add Flavor
@@ -524,12 +530,12 @@ export function App() {
                                   piecesPerBox: Math.max(1, Number(e.target.value) || 1),
                                 })
                               }
-                              className="mt-1 w-full rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-sm"
+                              className="mt-1 w-full rounded-lg border border-stone-300 bg-white px-2 py-1.5 text-sm"
                             />
                           </div>
                           <div className="col-span-4 sm:col-span-3">
                             <label className="block text-[11px] font-semibold text-stone-600">
-                              Batch Yield (pcs)
+                              Batch Yield
                             </label>
                             <input
                               type="number"
@@ -540,12 +546,12 @@ export function App() {
                                   batchYieldPieces: Math.max(1, Number(e.target.value) || 1),
                                 })
                               }
-                              className="mt-1 w-full rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-sm"
+                              className="mt-1 w-full rounded-lg border border-stone-300 bg-white px-2 py-1.5 text-sm"
                             />
                           </div>
                           <div className="col-span-3 sm:col-span-2">
                             <label className="block text-[11px] font-semibold text-stone-600">
-                              Batch Cost ($)
+                              Batch ($)
                             </label>
                             <input
                               type="number"
@@ -557,7 +563,7 @@ export function App() {
                                   batchCostCents: parseDollarsToCents(e.target.value),
                                 })
                               }
-                              className="mt-1 w-full rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-sm"
+                              className="mt-1 w-full rounded-lg border border-stone-300 bg-white px-2 py-1.5 text-sm"
                             />
                           </div>
                           <div className="col-span-1 flex justify-end">
@@ -566,7 +572,7 @@ export function App() {
                               onClick={() => removeFlavor(flavor.id)}
                               disabled={config.flavors.length <= 1}
                               title="Remove flavor"
-                              className="rounded-lg p-2 text-stone-400 hover:bg-stone-200 hover:text-stone-700 disabled:opacity-30 cursor-pointer"
+                              className="rounded-lg p-1.5 text-stone-400 hover:bg-stone-200 hover:text-stone-700 disabled:opacity-30 cursor-pointer"
                             >
                               <Trash2 className="h-4 w-4" />
                             </button>
@@ -579,14 +585,14 @@ export function App() {
 
                 {/* RIGHT COLUMN: FREE SINGLE-QUANTITY RESULT + BATCH CLIFF ALERT */}
                 <div className="space-y-5 lg:col-span-5">
-                  <div className="rounded-2xl border-2 border-stone-900 bg-white p-5 sm:p-6 shadow-md">
+                  <div className="rounded-2xl border-2 border-stone-900 bg-white p-4 sm:p-6 shadow-md">
                     <div className="flex items-center justify-between gap-2">
                       <div>
                         <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-800">
-                          Free Single-Order Check
+                          Free · No Account Needed
                         </span>
                         <h2 className="text-lg font-bold text-stone-900">
-                          Evaluate 1 Order Quantity
+                          Check 1 Box Count
                         </h2>
                       </div>
                       <div className="flex items-center gap-2">
@@ -603,7 +609,9 @@ export function App() {
                           max="200"
                           value={currentBoxCount}
                           onChange={(e) =>
-                            setCurrentBoxCount(Math.max(1, Math.min(200, Number(e.target.value) || 1)))
+                            setCurrentBoxCount(
+                              Math.max(1, Math.min(200, Number(e.target.value) || 1))
+                            )
                           }
                           className="w-20 rounded-xl border-2 border-[#9F2B2B] bg-[#FFF8F1] px-3 py-1.5 text-center text-lg font-extrabold text-stone-900 focus:outline-none"
                         />
@@ -613,13 +621,13 @@ export function App() {
                     {/* 4 Exact KPI Cards */}
                     <div className="mt-5 grid grid-cols-2 gap-3">
                       <div className="rounded-xl bg-stone-50 p-3.5 border border-stone-200/80">
-                        <p className="text-xs font-medium text-stone-500">Order Revenue</p>
+                        <p className="text-xs font-medium text-stone-500">Order Sales</p>
                         <p className="mt-1 text-xl font-extrabold text-stone-900">
                           {formatCents(currentEval.revenueCents)}
                         </p>
                       </div>
                       <div className="rounded-xl bg-stone-50 p-3.5 border border-stone-200/80">
-                        <p className="text-xs font-medium text-stone-500">True Whole-Batch Cost</p>
+                        <p className="text-xs font-medium text-stone-500">Whole-Batch Cost</p>
                         <p className="mt-1 text-xl font-extrabold text-stone-900">
                           {formatCents(currentEval.totalCostCents)}
                         </p>
@@ -648,7 +656,7 @@ export function App() {
                         }`}
                       >
                         <p className="text-xs font-medium text-stone-600">
-                          Net Margin (Target {config.targetMarginPct}%)
+                          Margin (Goal {config.targetMarginPct}%)
                         </p>
                         <p
                           className={`mt-1 text-2xl font-extrabold ${
@@ -675,20 +683,20 @@ export function App() {
                         </span>
                       </div>
                       <div className="flex justify-between">
-                        <span>Fixed Order Overhead:</span>
+                        <span>Fixed Prep / Overhead:</span>
                         <span className="font-semibold">
                           {formatCents(currentEval.fixedOrderCostCents)}
                         </span>
                       </div>
                       <div className="flex justify-between border-t border-stone-200 pt-1.5 text-amber-900">
-                        <span>Absorbed Leftovers:</span>
+                        <span>Leftover Pieces (cost included):</span>
                         <span className="font-semibold">
                           {currentEval.totalLeftoverPieces} extra {config.productType || 'pcs'}
                         </span>
                       </div>
                     </div>
 
-                    {/* BATCH CLIFF ALERT */}
+                    {/* BATCH CLIFF HEADS UP */}
                     {(currentEval.batchJumpFromPrev || !currentEval.meetsTargetMargin) && (
                       <div className="mt-4 rounded-xl border border-red-300 bg-red-50 p-4 text-xs leading-relaxed text-red-950">
                         <div className="flex items-start gap-2">
@@ -696,20 +704,20 @@ export function App() {
                           <div>
                             <p className="font-bold text-[#9F2B2B]">
                               {currentEval.batchJumpFromPrev
-                                ? `Batch Cliff Alert: Extra Full Batch Triggered (+${formatCents(
+                                ? `Heads up: extra full batch triggered (+${formatCents(
                                     currentEval.batchJumpCostDeltaCents
                                   )})`
-                                : `Below Target Margin (${currentEval.marginDisplay} vs ${config.targetMarginPct}%)`}
+                                : `Below your ${config.targetMarginPct}% margin goal (${currentEval.marginDisplay})`}
                             </p>
                             {currentEval.profitDropFromPrev && prevEval && (
                               <p className="mt-1">
-                                You earn{' '}
+                                At {currentEval.boxCount} boxes (
+                                {formatCents(currentEval.profitCents)}), you make{' '}
                                 <strong>
-                                  {formatCents(prevEval.profitCents - currentEval.profitCents)} LESS
+                                  {formatCents(prevEval.profitCents - currentEval.profitCents)} less
                                 </strong>{' '}
-                                profit at {currentEval.boxCount} boxes (
-                                {formatCents(currentEval.profitCents)}) than at {prevEval.boxCount}{' '}
-                                boxes ({formatCents(prevEval.profitCents)})!
+                                than at {prevEval.boxCount} boxes (
+                                {formatCents(prevEval.profitCents)}).
                               </p>
                             )}
                           </div>
@@ -717,20 +725,20 @@ export function App() {
                       </div>
                     )}
 
-                    {/* PROFIT OPPORTUNITY TEASER (Anti-bypass: no full step table leaked) */}
-                    {!isUnlocked && upsideCents > 0 && (
+                    {/* PROFIT OPPORTUNITY TEASER */}
+                    {!isProActive && upsideCents > 0 && (
                       <div className="mt-3 rounded-xl border border-emerald-300 bg-emerald-50 p-4 text-xs leading-relaxed text-emerald-950">
                         <div className="flex items-start gap-2">
                           <TrendingUp className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
                           <div>
                             <p className="font-bold text-emerald-900">
-                              Higher-Profit Quantity Found!
+                              Better box count available in your range
                             </p>
                             <p className="mt-1">
-                              Adjusting order size within {rangeMin}–{rangeMax} boxes can unlock{' '}
-                              <strong>+{formatCents(upsideCents)} more profit</strong> and restore
-                              your {config.targetMarginPct}%+ target margin. Unlock the full Step
-                              Comparison Table &amp; Printable Quote PDF below.
+                              Within {rangeMin} to {rangeMax} boxes, adjusting the quantity can add{' '}
+                              <strong>+{formatCents(upsideCents)} more profit</strong> and get back
+                              above your {config.targetMarginPct}% goal. See the full step table and
+                              printable PDFs below.
                             </p>
                           </div>
                         </div>
@@ -740,29 +748,160 @@ export function App() {
                 </div>
               </div>
 
-              {/* PRO UNLOCK SECTION (OR UNLOCKED DELIVERABLES) */}
-              <section className="mt-10">
-                {!isUnlocked ? (
-                  <div className="no-print rounded-3xl border-2 border-[#9F2B2B] bg-white p-6 sm:p-8 shadow-lg">
+              {/* SAMPLE PDF PREVIEW SECTION (Visible before paying to boost conversion) */}
+              {!isProActive && (
+                <section className="no-print mt-10">
+                  <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-stone-500">
+                        <Eye className="h-3.5 w-3.5 text-[#9F2B2B]" />
+                        Sample Preview · What You Get for {PAYMENT_CONFIG.foundingPriceDisplay}
+                      </span>
+                      <h2 className="mt-1 text-xl font-bold text-stone-900">
+                        See the two printable PDFs before you buy
+                      </h2>
+                    </div>
+                    <span className="text-xs text-stone-500">
+                      Simulated example shown · Prints clean via your browser
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+                    {/* Sample 1: Client Quote Sheet Miniature */}
+                    <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+                      <div className="flex items-center justify-between border-b border-stone-100 pb-3">
+                        <div className="flex items-center gap-2">
+                          <FileText className="h-4 w-4 text-[#9F2B2B]" />
+                          <span className="text-xs font-bold uppercase tracking-wide text-stone-800">
+                            Sample 1: Client Quote PDF
+                          </span>
+                        </div>
+                        <span className="rounded bg-stone-100 px-2 py-0.5 text-[10px] font-semibold text-stone-600">
+                          Ready to send
+                        </span>
+                      </div>
+                      <div className="mt-3 rounded-xl border border-stone-200 bg-[#FFFEFC] p-4 text-[11px] leading-relaxed text-stone-700">
+                        <div className="flex justify-between border-b border-stone-200 pb-2">
+                          <div>
+                            <p className="font-bold text-stone-900">Warm Hearth Cottage Bakery</p>
+                            <p className="text-[10px] text-stone-500">
+                              Christmas Cookie Box Assortment (12 / box)
+                            </p>
+                          </div>
+                          <div className="text-right text-[10px] text-stone-500">
+                            <p>Pickup: 2026-12-18</p>
+                            <p>Simulated Sample</p>
+                          </div>
+                        </div>
+                        <div className="mt-2.5 space-y-1">
+                          <div className="grid grid-cols-4 font-semibold text-[10px] text-stone-500 border-b border-stone-100 pb-1">
+                            <span>Option</span>
+                            <span>Boxes</span>
+                            <span>Price/Box</span>
+                            <span className="text-right">Total</span>
+                          </div>
+                          <div className="grid grid-cols-4 py-0.5">
+                            <span>Selected</span>
+                            <span>9 boxes</span>
+                            <span>$10.00</span>
+                            <span className="text-right font-semibold">$90.00</span>
+                          </div>
+                          <div className="grid grid-cols-4 rounded bg-emerald-50 px-1 py-0.5 font-semibold text-emerald-900">
+                            <span>Recommended</span>
+                            <span>11 boxes</span>
+                            <span>$10.00</span>
+                            <span className="text-right">$110.00</span>
+                          </div>
+                        </div>
+                        <p className="mt-2.5 border-t border-stone-100 pt-2 text-[10px] text-stone-500">
+                          Includes box flavor list, deposit terms, and allergen note.
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Sample 2: Kitchen Production Plan Miniature */}
+                    <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+                      <div className="flex items-center justify-between border-b border-stone-100 pb-3">
+                        <div className="flex items-center gap-2">
+                          <ChefHat className="h-4 w-4 text-emerald-700" />
+                          <span className="text-xs font-bold uppercase tracking-wide text-stone-800">
+                            Sample 2: Kitchen Production Plan PDF
+                          </span>
+                        </div>
+                        <span className="rounded bg-stone-100 px-2 py-0.5 text-[10px] font-semibold text-stone-600">
+                          Prep sheet
+                        </span>
+                      </div>
+                      <div className="mt-3 rounded-xl border border-stone-200 bg-[#FFFEFC] p-4 text-[11px] leading-relaxed text-stone-700">
+                        <div className="flex justify-between border-b border-stone-200 pb-2">
+                          <div>
+                            <p className="font-bold text-stone-900">
+                              Kitchen Bake List (11 Boxes · 6 Batches)
+                            </p>
+                            <p className="text-[10px] text-stone-500">
+                              Exact whole batches to mix and leftovers per flavor
+                            </p>
+                          </div>
+                        </div>
+                        <div className="mt-2.5 space-y-1">
+                          <div className="grid grid-cols-4 font-semibold text-[10px] text-stone-500 border-b border-stone-100 pb-1">
+                            <span>Flavor</span>
+                            <span className="text-right">Needed</span>
+                            <span className="text-right">Batches</span>
+                            <span className="text-right">Leftover</span>
+                          </div>
+                          <div className="grid grid-cols-4 py-0.5">
+                            <span className="truncate">Gingerbread Men</span>
+                            <span className="text-right">44</span>
+                            <span className="text-right font-bold text-[#9F2B2B]">2</span>
+                            <span className="text-right text-amber-800">20</span>
+                          </div>
+                          <div className="grid grid-cols-4 py-0.5">
+                            <span className="truncate">Sugar Cookies</span>
+                            <span className="text-right">44</span>
+                            <span className="text-right font-bold text-[#9F2B2B]">2</span>
+                            <span className="text-right text-amber-800">20</span>
+                          </div>
+                          <div className="grid grid-cols-4 py-0.5">
+                            <span className="truncate">Peppermint Crinkle</span>
+                            <span className="text-right">44</span>
+                            <span className="text-right font-bold text-[#9F2B2B]">2</span>
+                            <span className="text-right text-amber-800">20</span>
+                          </div>
+                        </div>
+                        <p className="mt-2.5 border-t border-stone-100 pt-2 text-[10px] text-stone-500">
+                          Includes packaging count, fixed overhead, and internal profit summary.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+              )}
+
+              {/* FULL VERSION SECTION (OR ACTIVE WORKSPACE) */}
+              <section className="mt-8">
+                {!isProActive ? (
+                  <div className="no-print rounded-3xl border-2 border-[#9F2B2B] bg-white p-5 sm:p-8 shadow-lg">
                     <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-                      {/* Left: Value Prop + Blurred Preview */}
+                      {/* Left: Free vs Full Version Copy */}
                       <div className="lg:col-span-7">
                         <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900">
                           <Lock className="h-3.5 w-3.5" />
-                          Founding Customer Offer · Save 50%
+                          Early One-Time Price · No Monthly Subscription
                         </div>
                         <h2 className="mt-3 text-2xl font-extrabold text-stone-900 sm:text-3xl">
-                          Unlock the Full Batch Step Optimizer &amp; Printable PDFs
+                          Get the full version ({PAYMENT_CONFIG.foundingPriceDisplay} once)
                         </h2>
-                        <div className="mt-2 flex items-baseline gap-2.5">
+                        <div className="mt-2 flex flex-wrap items-baseline gap-2.5">
                           <span className="text-3xl font-extrabold text-[#9F2B2B]">
                             {PAYMENT_CONFIG.foundingPriceDisplay}
                           </span>
                           <span className="text-lg font-semibold text-stone-400 line-through">
                             {PAYMENT_CONFIG.regularPriceDisplay}
                           </span>
-                          <span className="text-xs font-semibold uppercase tracking-wide text-stone-600">
-                            One-Time Payment · No Subscription
+                          <span className="text-xs font-medium text-stone-600">
+                            one-time early price on Gumroad (will go up to{' '}
+                            {PAYMENT_CONFIG.regularPriceDisplay} later)
                           </span>
                         </div>
 
@@ -770,25 +909,23 @@ export function App() {
                           <li className="flex items-start gap-2">
                             <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
                             <span>
-                              <strong>1. Full Box-Count Step Profit &amp; Batch-Cliff Table</strong>{' '}
-                              — see every batch jump, minimum profitable box count &amp; best-margin
-                              sweet spots at a glance.
+                              <strong>1. Full Box-Count Comparison Table:</strong> compare a whole
+                              range of box counts side by side (like 1 to 16 boxes) so you can spot
+                              the smallest order worth taking.
                             </span>
                           </li>
                           <li className="flex items-start gap-2">
                             <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
                             <span>
-                              <strong>2. 1-Click Client Quote Sheet PDF</strong> — send clean,
-                              professional tiered pricing options so clients happily bump from 9 to
-                              11 boxes.
+                              <strong>2. Printable Client Quote PDF:</strong> print or save a clean
+                              quote sheet with a couple of box quantity options for your buyer.
                             </span>
                           </li>
                           <li className="flex items-start gap-2">
                             <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
                             <span>
-                              <strong>3. 1-Click Kitchen Production Plan PDF</strong> — exact
-                              batches to bake per flavor, total pieces baked, leftovers &amp;
-                              packaging checklist.
+                              <strong>3. Printable Kitchen Production Plan PDF:</strong> exact
+                              batches to bake and leftover count for each flavor.
                             </span>
                           </li>
                         </ul>
@@ -799,8 +936,8 @@ export function App() {
                             <div className="grid grid-cols-5 font-bold border-b pb-2">
                               <span>Boxes</span>
                               <span>Batches</span>
-                              <span>Total Cost</span>
-                              <span>Net Profit</span>
+                              <span>Cost</span>
+                              <span>Profit</span>
                               <span>Margin</span>
                             </div>
                             <div className="grid grid-cols-5 py-1.5">
@@ -811,35 +948,34 @@ export function App() {
                               <span>37.5%</span>
                             </div>
                             <div className="grid grid-cols-5 py-1.5 text-red-700">
-                              <span>9 boxes ⚠️</span>
+                              <span>9 boxes</span>
                               <span>6 (+3)</span>
                               <span>$69.00</span>
                               <span>$21.00</span>
                               <span>23.3%</span>
                             </div>
                             <div className="grid grid-cols-5 py-1.5 text-emerald-800 font-bold">
-                              <span>11 boxes ★</span>
+                              <span>11 boxes</span>
                               <span>6</span>
                               <span>$71.00</span>
                               <span>$39.00</span>
                               <span>35.5%</span>
                             </div>
                           </div>
-                          <div className="absolute inset-0 flex items-center justify-center bg-white/30">
+                          <div className="absolute inset-0 flex items-center justify-center bg-white/30 px-2 text-center">
                             <span className="inline-flex items-center gap-1.5 rounded-full bg-stone-900 px-3.5 py-1.5 text-xs font-semibold text-white shadow">
-                              <Lock className="h-3.5 w-3.5" />
-                              Unlock with Founding License Key ({PAYMENT_CONFIG.foundingPriceDisplay}
-                              )
+                              <Lock className="h-3.5 w-3.5 shrink-0" />
+                              Paste your Gumroad key to turn on the full table
                             </span>
                           </div>
                         </div>
                       </div>
 
                       {/* Right: Gumroad Checkout + License Key Verification */}
-                      <div className="flex flex-col justify-between rounded-2xl border border-stone-200 bg-[#FFFDF9] p-5 lg:col-span-5">
+                      <div className="flex flex-col justify-between rounded-2xl border border-stone-200 bg-[#FFFDF9] p-4 sm:p-5 lg:col-span-5">
                         <div>
                           <p className="text-xs font-bold uppercase tracking-wider text-stone-500">
-                            Step 1 · Get Instant License Key
+                            Step 1 · Buy Once on Gumroad
                           </p>
                           <a
                             href={checkoutUrl}
@@ -847,11 +983,11 @@ export function App() {
                             rel="noopener noreferrer"
                             className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-[#9F2B2B] px-4 py-3.5 text-sm font-bold text-white shadow-sm hover:bg-[#822121]"
                           >
-                            Unlock Now — {PAYMENT_CONFIG.foundingPriceDisplay} once
-                            <ExternalLink className="h-4 w-4" />
+                            Get the full version ({PAYMENT_CONFIG.foundingPriceDisplay} once)
+                            <ExternalLink className="h-4 w-4 shrink-0" />
                           </a>
                           <p className="mt-2 text-center text-[11px] text-stone-500">
-                            Secure Gumroad checkout · Instant key via email ·{' '}
+                            Gumroad emails your license key right away ·{' '}
                             <a
                               href={PAYMENT_CONFIG.gumroad.productUrl}
                               target="_blank"
@@ -870,8 +1006,8 @@ export function App() {
                             htmlFor="license-key-input"
                             className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-stone-700"
                           >
-                            <KeyRound className="h-3.5 w-3.5 text-[#9F2B2B]" />
-                            Step 2 · Already Purchased? Paste License Key
+                            <KeyRound className="h-3.5 w-3.5 text-[#9F2B2B] shrink-0" />
+                            Step 2 · Already Bought? Paste Your Key
                           </label>
                           <input
                             id="license-key-input"
@@ -886,7 +1022,7 @@ export function App() {
                             disabled={verifying || !licenseInput.trim()}
                             className="w-full rounded-xl bg-stone-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-stone-800 disabled:opacity-50 cursor-pointer"
                           >
-                            {verifying ? 'Verifying with Gumroad...' : 'Verify & Unlock Pro'}
+                            {verifying ? 'Verifying with Gumroad...' : 'Verify License Key'}
                           </button>
 
                           {verifyError && (
@@ -904,14 +1040,14 @@ export function App() {
                     </div>
                   </div>
                 ) : (
-                  /* UNLOCKED PRO WORKSPACE */
+                  /* ACTIVE FULL VERSION WORKSPACE */
                   <div className="space-y-8">
-                    {/* Unlocked Banner */}
+                    {/* Active Banner */}
                     <div className="no-print flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-300 bg-emerald-50 px-5 py-3.5 text-sm text-emerald-950">
                       <div className="flex items-center gap-2">
-                        <Unlock className="h-4 w-4 text-emerald-700" />
+                        <CheckCircle2 className="h-4 w-4 text-emerald-700" />
                         <span className="font-semibold">
-                          Founding Pro License Active
+                          Full Version License Active
                           {license?.email ? ` (${license.email})` : ''}
                         </span>
                       </div>
@@ -925,18 +1061,21 @@ export function App() {
                     </div>
 
                     {/* DELIVERABLE 1: FULL BOX-COUNT STEP PROFIT TABLE */}
-                    <div className="no-print rounded-2xl border border-stone-200 bg-white p-5 sm:p-6 shadow-sm">
+                    <div
+                      id="step-profit-table-card"
+                      className="no-print rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm"
+                    >
                       <div className="flex flex-wrap items-end justify-between gap-4">
                         <div>
                           <span className="text-xs font-bold uppercase tracking-wider text-[#9F2B2B]">
                             Deliverable 1 of 3
                           </span>
                           <h2 className="text-xl font-bold text-stone-900">
-                            Full Box-Count Step Profit &amp; Batch-Cliff Table
+                            Box-Count Step Profit &amp; Batch-Jump Table
                           </h2>
                           <p className="mt-0.5 text-xs text-stone-500">
-                            Click any row to load that box quantity into your Client Quote &amp;
-                            Kitchen Production Plan PDFs below.
+                            Click any row to load that box count into your Client Quote and Kitchen
+                            Production Plan PDFs below.
                           </p>
                         </div>
 
@@ -957,7 +1096,9 @@ export function App() {
                             max="200"
                             value={rangeMax}
                             onChange={(e) =>
-                              setRangeMax(Math.max(rangeMin, Math.min(200, Number(e.target.value) || rangeMin)))
+                              setRangeMax(
+                                Math.max(rangeMin, Math.min(200, Number(e.target.value) || rangeMin))
+                              )
                             }
                             className="w-16 rounded-lg border border-stone-300 px-2 py-1 text-center font-semibold"
                           />
@@ -968,7 +1109,9 @@ export function App() {
                       {/* Quick Highlights */}
                       <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3 text-xs">
                         <div className="rounded-xl border border-stone-200 bg-stone-50 p-3">
-                          <span className="text-stone-500">Min Profitable Qty (≥{config.targetMarginPct}%):</span>
+                          <span className="text-stone-500">
+                            Smallest Qty Hitting {config.targetMarginPct}%+:
+                          </span>
                           <p className="mt-0.5 text-base font-bold text-stone-900">
                             {rangeAnalysis.minProfitableBoxCount !== null
                               ? `${rangeAnalysis.minProfitableBoxCount} boxes`
@@ -980,7 +1123,7 @@ export function App() {
                           <p className="mt-0.5 text-base font-bold text-emerald-900">
                             {rangeAnalysis.bestMarginRow
                               ? `${rangeAnalysis.bestMarginRow.boxCount} boxes (${rangeAnalysis.bestMarginRow.marginDisplay})`
-                              : '—'}
+                              : 'None'}
                           </p>
                         </div>
                         <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3">
@@ -990,7 +1133,7 @@ export function App() {
                               ? `${rangeAnalysis.bestProfitRow.boxCount} boxes (${formatCents(
                                   rangeAnalysis.bestProfitRow.profitCents
                                 )})`
-                              : '—'}
+                              : 'None'}
                           </p>
                         </div>
                       </div>
@@ -1002,11 +1145,11 @@ export function App() {
                               <th className="py-2.5 pr-3">Boxes</th>
                               <th className="py-2.5 px-2 text-right">Batches</th>
                               <th className="py-2.5 px-2 text-right">Leftovers</th>
-                              <th className="py-2.5 px-2 text-right">Revenue</th>
+                              <th className="py-2.5 px-2 text-right">Sales</th>
                               <th className="py-2.5 px-2 text-right">Total Cost</th>
                               <th className="py-2.5 px-2 text-right">Net Profit</th>
                               <th className="py-2.5 px-2 text-right">Margin</th>
-                              <th className="py-2.5 pl-2">Status / Signal</th>
+                              <th className="py-2.5 pl-2">Status</th>
                             </tr>
                           </thead>
                           <tbody className="divide-y divide-stone-100">
@@ -1029,7 +1172,7 @@ export function App() {
                                       : 'hover:bg-stone-50'
                                   }`}
                                 >
-                                  <td className="py-2.5 pr-3 font-semibold text-stone-900">
+                                  <td className="py-2.5 pr-3 font-semibold text-stone-900 whitespace-nowrap">
                                     {row.boxCount}
                                     {isCurrent && (
                                       <span className="ml-1.5 rounded bg-stone-900 px-1.5 py-0.5 text-[10px] font-semibold text-white">
@@ -1100,7 +1243,7 @@ export function App() {
 
                     {/* DELIVERABLES 2 & 3: PRINTABLE PDF EXPORTS */}
                     <div className="space-y-4">
-                      <div className="no-print flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+                      <div className="no-print flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-stone-200 bg-white p-4 sm:p-5 shadow-sm">
                         <div>
                           <span className="text-xs font-bold uppercase tracking-wider text-[#9F2B2B]">
                             Deliverables 2 &amp; 3
@@ -1109,23 +1252,23 @@ export function App() {
                             Print-Ready PDF Exports (Selected: {currentEval.boxCount} Boxes)
                           </h2>
                         </div>
-                        <div className="flex flex-wrap items-center gap-2.5">
+                        <div className="flex flex-wrap items-center gap-2">
                           <button
                             type="button"
                             onClick={() => setActivePrintMode('quote')}
-                            className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold cursor-pointer ${
+                            className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold cursor-pointer ${
                               activePrintMode === 'quote'
                                 ? 'bg-stone-900 text-white'
                                 : 'border border-stone-300 bg-stone-50 text-stone-700'
                             }`}
                           >
                             <FileText className="h-3.5 w-3.5" />
-                            Preview Quote Sheet
+                            Preview Quote
                           </button>
                           <button
                             type="button"
                             onClick={() => setActivePrintMode('kitchen')}
-                            className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold cursor-pointer ${
+                            className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold cursor-pointer ${
                               activePrintMode === 'kitchen'
                                 ? 'bg-stone-900 text-white'
                                 : 'border border-stone-300 bg-stone-50 text-stone-700'
@@ -1137,7 +1280,7 @@ export function App() {
                           <button
                             type="button"
                             onClick={() => handlePrintSheet('quote')}
-                            className="inline-flex items-center gap-1.5 rounded-xl bg-[#9F2B2B] px-4 py-2 text-xs font-bold text-white hover:bg-[#822121] cursor-pointer"
+                            className="inline-flex items-center gap-1.5 rounded-xl bg-[#9F2B2B] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#822121] cursor-pointer"
                           >
                             <Printer className="h-3.5 w-3.5" />
                             Print / Save Quote PDF
@@ -1145,7 +1288,7 @@ export function App() {
                           <button
                             type="button"
                             onClick={() => handlePrintSheet('kitchen')}
-                            className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-800 cursor-pointer"
+                            className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-3.5 py-2 text-xs font-bold text-white hover:bg-emerald-800 cursor-pointer"
                           >
                             <Printer className="h-3.5 w-3.5" />
                             Print / Save Kitchen Plan PDF
@@ -1164,6 +1307,52 @@ export function App() {
                   </div>
                 )}
               </section>
+
+              {/* FAQ SECTION (hidden when printing) */}
+              <section className="no-print mt-12 rounded-2xl border border-stone-200 bg-white p-5 sm:p-7 shadow-sm">
+                <h2 className="text-xl font-bold text-stone-900">Common Questions</h2>
+                <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2 text-sm leading-relaxed text-stone-600">
+                  <div>
+                    <h3 className="font-bold text-stone-900">
+                      Why would one extra box make me less money?
+                    </h3>
+                    <p className="mt-1">
+                      If one batch gives you 24 cookies and you put 3 in each box, 8 boxes use that
+                      whole batch cleanly. Box 9 forces you to mix and bake a second full batch,
+                      even though you only need 3 more cookies. You pay for that whole extra batch
+                      up front.
+                    </p>
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-stone-900">
+                      Does this only work for Christmas cookie boxes?
+                    </h3>
+                    <p className="mt-1">
+                      No. Christmas cookie boxes are just the default example. You can type in
+                      cupcakes, brownies, macarons, or any mixed box you bake in whole batches.
+                    </p>
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-stone-900">
+                      What if none of the box counts hit my margin at the customer&apos;s budget?
+                    </h3>
+                    <p className="mt-1">
+                      You&apos;ll see that right away. From there, you can raise the price per box,
+                      swap out a pricey flavor, or set a higher minimum order before you say yes.
+                    </p>
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-stone-900">
+                      How do I turn on the paid version after buying?
+                    </h3>
+                    <p className="mt-1">
+                      Gumroad emails you a license key right after checkout. Paste it into the box
+                      on this page and click verify. Your browser remembers it so you don&apos;t
+                      have to paste it again next time.
+                    </p>
+                  </div>
+                </div>
+              </section>
             </div>
           )}
       </main>
@@ -1172,8 +1361,8 @@ export function App() {
       <footer className="no-print mt-12 border-t border-stone-200 bg-stone-50/70">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-6 text-xs text-stone-500">
           <p>
-            © {new Date().getFullYear()} Bakery Order Profit Optimizer · Exact Integer-Cent
-            Whole-Batch Costing
+            © {new Date().getFullYear()} Bakery Order Profit Optimizer · Whole-Batch Costing in
+            Exact Cents
           </p>
           <div className="flex flex-wrap items-center gap-5 font-medium">
             <button
